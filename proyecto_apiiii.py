@@ -40,9 +40,6 @@ def comentarios():
             print("\n")
             print("-------")
             
-
-
-
 def buscar_publicacion():
     cual = int(input("ingresa el id de la publicacion que quieres buscar:"))
     respuesta = requests.get(url + "/posts")
@@ -58,6 +55,31 @@ def buscar_publicacion():
             print("cuerpo de la publicacion:", fila["body"])
             print("\n")
             print("-------")
+
+def crear_publicacion():
+    respuesta = requests.get(url + "/users")
+    datos = respuesta.json()
+    pertenece = int(input("ingrese el id a quien pertecese la nueva publicacion:"))
+    for fila in datos:
+        if pertenece == fila["id"]:
+            titulo = str(input("ingresa el titulo:"))
+            cuerpo = str(input("ingresa el cuerpo del comentario:"))
+            nueva_publicacion = {
+                "username": fila["username"],
+                "id": fila["id"],
+                "title": titulo,
+                "body": cuerpo
+            }
+            requests.post(url + "/posts", json=nueva_publicacion)
+            print(respuesta.json())
+    
+
+
+
+
+
+
+
 
 
 
@@ -85,7 +107,7 @@ while regresar == "si":
         buscar_publicacion()
         comentarios()
     elif seleccion == "3":
-        print()
+        crear_publicacion()
     elif seleccion == "4":
         print()
     elif seleccion == "5":
