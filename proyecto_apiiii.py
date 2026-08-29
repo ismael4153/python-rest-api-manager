@@ -73,8 +73,29 @@ def crear_publicacion():
             requests.post(url + "/posts", json=nueva_publicacion)
             print(respuesta.json())
     
+def modificar_publicacion():
+    cual = int(input("ingresa el id de la publicacion que quieres modificar:"))
+    respuesta = requests.get(url + "/posts")
+    datos = respuesta.json()
+    for fila in datos:
+        if cual == fila["id"]:
+            print("\n")
+            print("userId:", fila["userId"])
+            print("publicacion numero:", fila["id"])
+            print("\n")
+            print("titulo:", fila["title"])
+            print("\n")
+            print("cuerpo de la publicacion:", fila["body"])
+            print("\n")
+            eliminacion = str(input("que deceas modificar, titulo o cuerpo:"))
+            if eliminacion == "titulo":
+                remplazo = str(input("ingresa el nuevo titulo:"))
+                respuesta = requests.patch(url + "/posts/" + str(cual), json={"title" : remplazo})
 
-
+            elif eliminacion == "cuerpo":
+                remplazo = str(input("ingresa el nuevo contenido del cuerpo:"))
+                respuesta = requests.patch(url + "/posts/" + str(cual), json={"body" : remplazo})
+            print(respuesta.json())
 
 
 
@@ -96,7 +117,7 @@ def crear_publicacion():
 
 regresar = "si"
 while regresar == "si":
-    print("\n","1-Ver publicaciones\n", "2-Buscar publicación por ID\n", "3-Crear publicación\n", "4-Modificar publicación\n", "5-Modificar solamente un dato\n", "6-Eliminar publicación\n", "7-Guardar publicaciones en JSON\n", "8-Ver publicaciones guardadas\n", "9-Salir\n")
+    print("\n","1-Ver publicaciones\n", "2-Buscar publicación por ID\n", "3-Crear publicación\n", "4-Modificar publicación\n", "5-Eliminar publicación\n", "6-Guardar publicaciones en JSON\n", "7-Ver publicaciones guardadas\n", "8-Salir\n")
 
     seleccion = str(input("selecciona que quieres hacer:"))
 
@@ -109,9 +130,9 @@ while regresar == "si":
     elif seleccion == "3":
         crear_publicacion()
     elif seleccion == "4":
-        print()
+        modificar_publicacion()
     elif seleccion == "5":
-        print()
+        print
     elif seleccion == "6":
         print()
         
