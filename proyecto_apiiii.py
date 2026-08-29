@@ -20,8 +20,6 @@ def ver_publicaciones():
         print("\n")
         print("-------")
         
-
-
 def comentarios():
     print("quieres ver los comentarios de alguna publicacion?")
     sel = str(input("si o no:"))
@@ -42,7 +40,25 @@ def comentarios():
             print("\n")
             print("-------")
             
-        
+
+
+
+def buscar_publicacion():
+    cual = int(input("ingresa el id de la publicacion que quieres buscar:"))
+    respuesta = requests.get(url + "/posts")
+    datos = respuesta.json()
+    for fila in datos:
+        if cual == fila["id"]:
+            print("\n")
+            print("userId:", fila["userId"])
+            print("publicacion numero:", fila["id"])
+            print("\n")
+            print("titulo:", fila["title"])
+            print("\n")
+            print("cuerpo de la publicacion:", fila["body"])
+            print("\n")
+            print("-------")
+
 
 
 
@@ -66,7 +82,8 @@ while regresar == "si":
         ver_publicaciones()
         comentarios()
     elif seleccion == "2":
-        print()
+        buscar_publicacion()
+        comentarios()
     elif seleccion == "3":
         print()
     elif seleccion == "4":
