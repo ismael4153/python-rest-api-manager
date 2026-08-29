@@ -1,0 +1,78 @@
+#======gestor de publicaciones======
+import requests
+url = "https://jsonplaceholder.typicode.com"
+
+
+
+
+
+def ver_publicaciones():
+    respuesta = requests.get(url + "/posts")
+    datos = respuesta.json()
+    for fila in datos:
+        print("\n")
+        print("userId:", fila["userId"])
+        print("publicacion numero:", fila["id"])
+        print("\n")
+        print("titulo:", fila["title"])
+        print("\n")
+        print("cuerpo de la publicacion:", fila["body"])
+        print("\n")
+        print("-------")
+        
+
+
+def comentarios():
+    print("quieres ver los comentarios de alguna publicacion?")
+    sel = str(input("si o no:"))
+    if sel == "si":
+        seleccion = str(input("de cual publicacion quieres ver los comentarios:"))
+        union = ("/posts/" + seleccion + "/comments")
+        comentarios = requests.get(url + union)
+        datoss = comentarios.json()
+        for fil in datoss:
+            print("\n")
+            print("de la publicacion:", fil["postId"])
+            print("comentario numero:", fil["id"])
+            print("email:", fil["email"])
+            print("\n")
+            print("titulo:", fil["name"])
+            print("\n")
+            print("cuerpo de la publicacion:", fil["body"])
+            print("\n")
+            print("-------")
+            
+        
+
+
+
+
+#userId
+#id
+#title
+#body
+
+
+
+
+
+regresar = "si"
+while regresar == "si":
+    print("\n","1-Ver publicaciones\n", "2-Buscar publicación por ID\n", "3-Crear publicación\n", "4-Modificar publicación\n", "5-Modificar solamente un dato\n", "6-Eliminar publicación\n", "7-Guardar publicaciones en JSON\n", "8-Ver publicaciones guardadas\n", "9-Salir\n")
+
+    seleccion = str(input("selecciona que quieres hacer:"))
+
+    if seleccion == "1":
+        ver_publicaciones()
+        comentarios()
+    elif seleccion == "2":
+        print()
+    elif seleccion == "3":
+        print()
+    elif seleccion == "4":
+        print()
+    elif seleccion == "5":
+        print()
+    elif seleccion == "6":
+        print()
+        
