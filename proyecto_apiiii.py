@@ -1,5 +1,6 @@
 #======gestor de publicaciones======
 import requests
+import json
 url = "https://jsonplaceholder.typicode.com"
 
 
@@ -97,7 +98,6 @@ def modificar_publicacion():
                 remplazo = str(input("ingresa el nuevo contenido del cuerpo:"))
                 respuesta = requests.patch(url + "/posts/" + str(cual), json={"body" : remplazo})
             
-
 def eliminar_publicacion():
     cual = int(input("ingresa el id de la publicacion que quieres eliminar:"))
     respuesta = requests.get(url + "/posts")
@@ -133,13 +133,33 @@ def guardar_publicacion():
             print("\n")
             print("cuerpo de la publicacion:", fila["body"])
             print("\n")
-            seleccion = str(input("quieres guardar esta publicacion en favoritos:"))
-            if eliminacion == "titulo":
-                remplazo = str(input("ingresa el nuevo titulo:"))
-                respuesta = requests.patch(url + "/posts/" + str(cual), json={"title" : remplazo})
-                print(respuesta.json())
+            seleccion = str(input("quieres guardar esta publicacion en favoritos, si o no:"))
+            if seleccion == "si":
+                publicacion = {
+                    "userId" : fila["userId"],
+                    "id" : fila["id"],
+                    "title" : fila["title"],
+                    "body" : fila["body"]
+                }
+                with open("favoritos.json", "r") as archivo:
+                    dato = json.load(archivo)
+                    dato.append(publicacion)
+                    with open("favoritos.json", "w") as archivo:
+                        json.dump(dato, archivo)
 
-
+def ver_favoritos():
+    with open("favoritos.json", "r") as archivo:
+        datos = json.load(archivo)
+        for fila in datos:
+            print("\n")
+            print("id del usuario:", fila["userId"])
+            print("id de la publicacion:", fila["id"])
+            print("\n")
+            print("titulo:", fila["title"])
+            print("\n")
+            print("cuerpo de la poblicacion:", fila["body"])
+            print("\n")
+            
 
 #userId
 #id
@@ -151,6 +171,8 @@ def guardar_publicacion():
 
 
 regresar = "si"
+
+
 while regresar == "si":
     print("\n","1-Ver publicaciones\n", "2-Buscar publicación por ID\n", "3-Crear publicación\n", "4-Modificar publicación\n", "5-Eliminar publicación\n", "6-Guardar publicaciones\n", "7-Ver publicaciones guardadas\n", "8-Salir\n")
 
@@ -169,9 +191,9 @@ while regresar == "si":
     elif seleccion == "5":
         eliminar_publicacion()
     elif seleccion == "6":
-        print()
+        guardar_publicacion()
     elif seleccion == "7":
-        print()
+        ver_favoritos()
     elif seleccion == "8":
         break
         
