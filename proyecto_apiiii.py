@@ -91,18 +91,53 @@ def modificar_publicacion():
             if eliminacion == "titulo":
                 remplazo = str(input("ingresa el nuevo titulo:"))
                 respuesta = requests.patch(url + "/posts/" + str(cual), json={"title" : remplazo})
+                print(respuesta.json())
 
             elif eliminacion == "cuerpo":
                 remplazo = str(input("ingresa el nuevo contenido del cuerpo:"))
                 respuesta = requests.patch(url + "/posts/" + str(cual), json={"body" : remplazo})
-            print(respuesta.json())
+            
 
-
-
-
-
-
-
+def eliminar_publicacion():
+    cual = int(input("ingresa el id de la publicacion que quieres eliminar:"))
+    respuesta = requests.get(url + "/posts")
+    datos = respuesta.json()
+    for fila in datos:
+        if cual == fila["id"]:
+            print("\n")
+            print("userId:", fila["userId"])
+            print("publicacion numero:", fila["id"])
+            print("\n")
+            print("titulo:", fila["title"])
+            print("\n")
+            print("cuerpo de la publicacion:", fila["body"])
+            print("\n")
+            remplazo = str(input("quieres eliminar la publicacion si o no:"))
+            if remplazo == "si":
+                respuesta = requests.delete(url + "/posts/" + str(cual))
+                print(respuesta.status_code)
+            else:
+                break
+            
+def guardar_publicacion():
+    cual = int(input("ingresa el id de la publicacion que quieres guardar:"))
+    respuesta = requests.get(url + "/posts")
+    datos = respuesta.json()
+    for fila in datos:
+        if cual == fila["id"]:
+            print("\n")
+            print("userId:", fila["userId"])
+            print("publicacion numero:", fila["id"])
+            print("\n")
+            print("titulo:", fila["title"])
+            print("\n")
+            print("cuerpo de la publicacion:", fila["body"])
+            print("\n")
+            seleccion = str(input("quieres guardar esta publicacion en favoritos:"))
+            if eliminacion == "titulo":
+                remplazo = str(input("ingresa el nuevo titulo:"))
+                respuesta = requests.patch(url + "/posts/" + str(cual), json={"title" : remplazo})
+                print(respuesta.json())
 
 
 
@@ -117,7 +152,7 @@ def modificar_publicacion():
 
 regresar = "si"
 while regresar == "si":
-    print("\n","1-Ver publicaciones\n", "2-Buscar publicación por ID\n", "3-Crear publicación\n", "4-Modificar publicación\n", "5-Eliminar publicación\n", "6-Guardar publicaciones en JSON\n", "7-Ver publicaciones guardadas\n", "8-Salir\n")
+    print("\n","1-Ver publicaciones\n", "2-Buscar publicación por ID\n", "3-Crear publicación\n", "4-Modificar publicación\n", "5-Eliminar publicación\n", "6-Guardar publicaciones\n", "7-Ver publicaciones guardadas\n", "8-Salir\n")
 
     seleccion = str(input("selecciona que quieres hacer:"))
 
@@ -132,7 +167,11 @@ while regresar == "si":
     elif seleccion == "4":
         modificar_publicacion()
     elif seleccion == "5":
-        print
+        eliminar_publicacion()
     elif seleccion == "6":
         print()
+    elif seleccion == "7":
+        print()
+    elif seleccion == "8":
+        break
         
